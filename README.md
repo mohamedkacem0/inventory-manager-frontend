@@ -16,6 +16,8 @@ https://inventory-manager-frontend-three.vercel.app
 - Rutas protegidas con guards
 - Gestión de categorías (crear, seleccionar, borrar)
 - Gestión de productos (crear, listar, borrar, filtrar por categoría)
+- Descripción de producto opcional, escrita a mano o generada con IA (botón "Generar con IA")
+- Mensajes de error si la IA no está disponible o se alcanza el límite diario
 - Interceptor HTTP que añade el token JWT automáticamente a cada petición
 
 ## Instalación local
@@ -27,7 +29,10 @@ npm install
 ng serve
 \`\`\`
 
-La app arranca en `http://localhost:4200`, apuntando por defecto a un backend en `http://localhost:8080`.
+La app arranca en `http://localhost:4200`, apuntando por defecto a un backend en `http://localhost:8080`. El build de producción usa la URL de `src/app/environments/environment.prod.ts`.
+
+## Descripciones con IA
+El frontend solo envía el nombre del producto a la API (con el token JWT). La API es quien llama a Gemini, así que la clave nunca llega al navegador. La descripción generada se puede revisar y cambiar antes de guardar.
 
 ## Backend
 https://github.com/mohamedkacem0/inventory-manager-backend
