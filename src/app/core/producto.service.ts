@@ -33,6 +33,10 @@ export class ProductoService {
     return this.http.post<Producto>(API_URL, producto);
   }
 
+  generarDescripcion(nombre: string): Observable<{ descripcion: string }> {
+    return this.http.post<{ descripcion: string }>(`${API_URL}/descripcion`, { nombre });
+  }
+
   update(id: number, producto: Producto): Observable<Producto> {
     return this.http.put<Producto>(`${API_URL}/${id}`, producto);
   }

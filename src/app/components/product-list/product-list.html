@@ -12,6 +12,9 @@
         <div class="flex-1 min-w-0">
           <p class="text-[#24262B] text-sm font-semibold truncate">{{ p.nombre }}</p>
           <p class="text-[#6B6759] text-xs font-data uppercase tracking-wide">{{ p.categoria?.nombre || 'sin categoría' }}</p>
+          @if (p.descripcion) {
+            <p class="text-[#6B6759] text-xs mt-1">{{ p.descripcion }}</p>
+          }
         </div>
 
         <div class="border-l border-dashed border-[#CFC6B3] h-8 mx-4"></div>
