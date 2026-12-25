@@ -25,6 +25,7 @@ export class ProductForm {
   descripcion = signal('');
   generando = signal(false);
   errorIa = signal('');
+  errorForm = signal('');
 
   private productoService = inject(ProductoService);
 
@@ -49,7 +50,15 @@ export class ProductForm {
   }
 
   onSubmit() {
-    if (!this.nombre.trim() || this.stock === null || this.precio === null) return;
+    if (!this.nombre.trim() || this.stock === null || this.precio === null) {
+      this.errorForm.set('Rellena el nombre, la cantidad y el precio');
+      return;
+    }
+    if (this.stock < 0 || !Number.isInteger(this.stock) || this.precio < 0) {
+      this.errorForm.set('La cantidad debe ser un número entero y ni la cantidad ni el precio pueden ser negativos');
+      return;
+    }
+    this.errorForm.set('');
 
     this.create.emit({
       nombre: this.nombre,

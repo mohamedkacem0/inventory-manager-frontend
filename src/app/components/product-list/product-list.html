@@ -28,7 +28,8 @@
           </div>
           <button
             (click)="delete.emit(p.id!)"
-            class="text-[#CFC6B3] hover:text-[#B5651D] transition text-xs font-medium opacity-0 group-hover:opacity-100"
+            [attr.aria-label]="'Eliminar ' + p.nombre"
+            class="text-[#6B6759] hover:text-[#B5651D] transition text-xs font-medium [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
           >
             eliminar
           </button>

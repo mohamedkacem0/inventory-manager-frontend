@@ -1,4 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { CategoriaService, Categoria } from '../../core/categoria.service';
 import { ProductoService, Producto } from '../../core/producto.service';
@@ -18,6 +20,7 @@ export class Dashboard implements OnInit {
   categorias = signal<Categoria[]>([]);
   productos = signal<Producto[]>([]);
   selectedCategoriaId = signal<number | null>(null);
+  error = signal('');
 
   constructor(
     public authService: AuthService,
@@ -31,13 +34,23 @@ export class Dashboard implements OnInit {
     this.loadProductos();
   }
 
+  // Every call to the API goes through here, so a failure always shows a message.
+  private run<T>(request: Observable<T>, onSuccess: (data: T) => void) {
+    this.error.set('');
+    request.subscribe({
+      next: onSuccess,
+      error: (err: HttpErrorResponse) =>
+        this.error.set(err.error?.error ?? 'No se pudo conectar con el servidor. Inténtalo de nuevo'),
+    });
+  }
+
   loadCategorias() {
-    this.categoriaService.getAll().subscribe((data) => this.categorias.set(data));
+    this.run(this.categoriaService.getAll(), (data) => this.categorias.set(data));
   }
 
   loadProductos() {
     const catId = this.selectedCategoriaId() ?? undefined;
-    this.productoService.getAll(catId).subscribe((data) => this.productos.set(data));
+    this.run(this.productoService.getAll(catId), (data) => this.productos.set(data));
   }
 
   onSelectCategoria(id: number | null) {
@@ -46,11 +59,11 @@ export class Dashboard implements OnInit {
   }
 
   onCreateCategoria(nombre: string) {
-    this.categoriaService.create(nombre).subscribe(() => this.loadCategorias());
+    this.run(this.categoriaService.create(nombre), () => this.loadCategorias());
   }
 
   onDeleteCategoria(id: number) {
-    this.categoriaService.delete(id).subscribe(() => {
+    this.run(this.categoriaService.delete(id), () => {
       if (this.selectedCategoriaId() === id) this.selectedCategoriaId.set(null);
       this.loadCategorias();
       this.loadProductos();
@@ -58,11 +71,11 @@ export class Dashboard implements OnInit {
   }
 
   onCreateProducto(producto: Partial<Producto>) {
-    this.productoService.create(producto as Producto).subscribe(() => this.loadProductos());
+    this.run(this.productoService.create(producto as Producto), () => this.loadProductos());
   }
 
   onDeleteProducto(id: number) {
-    this.productoService.delete(id).subscribe(() => this.loadProductos());
+    this.run(this.productoService.delete(id), () => this.loadProductos());
   }
 
   logout() {
