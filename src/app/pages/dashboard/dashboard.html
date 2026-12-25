@@ -21,6 +21,11 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-6 py-8">
+    @if (authService.isDemo()) {
+      <p class="bg-[#F7F3E9] border border-[#CFC6B3] text-[#6B6759] text-sm p-3 rounded mb-6">
+        <strong class="text-[#24262B]">Modo demo.</strong> Los datos son de ejemplo. Tus cambios no se envían a ningún servidor y se borran al recargar la página.
+      </p>
+    }
     <div class="flex flex-col md:flex-row gap-6">
       <app-category-sidebar
         [categorias]="categorias()"

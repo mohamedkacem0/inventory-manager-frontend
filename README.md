@@ -24,6 +24,9 @@ El backend se apaga cuando nadie lo usa, así que el primer inicio de sesión pu
 - Adaptado a móvil, con etiquetas para lectores de pantalla
 - Interceptor HTTP que añade el token JWT automáticamente a cada petición
 
+## Modo demo
+El botón "Ver demo" del login abre la app sin cuenta y con datos de ejemplo. En ese modo, `demo.interceptor.ts` responde a las peticiones con los datos en memoria de `demo.store.ts`, así que no se llama a la API ni a la base de datos. Al recargar la página, los datos vuelven a su estado inicial.
+
 ## Instalación local
 
 ```bash
