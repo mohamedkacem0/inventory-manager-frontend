@@ -14,7 +14,8 @@ export class CategorySidebar {
   @Input() categorias: Categoria[] = [];
   @Input() selectedCategoriaId: number | null = null;
 
-  @Output() select = new EventEmitter<number | null>();
+  // Not called "select": the browser has its own "select" event (selecting text in an input) and Angular would mix them.
+  @Output() selectCategoria = new EventEmitter<number | null>();
   @Output() create = new EventEmitter<string>();
   @Output() delete = new EventEmitter<number>();
 

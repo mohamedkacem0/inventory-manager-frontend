@@ -19,4 +19,14 @@ describe('CategorySidebar', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should not change the category when text is selected in the input', () => {
+    let emitted = false;
+    component.selectCategoria.subscribe(() => (emitted = true));
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new Event('select', { bubbles: true }));
+
+    expect(emitted).toBe(false);
+  });
 });

@@ -22,12 +22,12 @@ https://inventory-manager-frontend-three.vercel.app
 
 ## Instalación local
 
-\`\`\`bash
+```bash
 git clone https://github.com/mohamedkacem0/inventory-manager-frontend.git
 cd inventory-manager-frontend
 npm install
 ng serve
-\`\`\`
+```
 
 La app arranca en `http://localhost:4200`, apuntando por defecto a un backend en `http://localhost:8080`. El build de producción usa la URL de `src/app/environments/environment.prod.ts`.
 

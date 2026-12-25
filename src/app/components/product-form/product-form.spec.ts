@@ -19,4 +19,17 @@ describe('ProductForm', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should show a message and send nothing when the quantity is negative', () => {
+    let sent = false;
+    component.create.subscribe(() => (sent = true));
+    component.nombre = 'Teclado';
+    component.stock = -1;
+    component.precio = 10;
+
+    component.onSubmit();
+
+    expect(sent).toBe(false);
+    expect(component.errorForm()).not.toBe('');
+  });
 });

@@ -4,6 +4,8 @@
     <input
       type="text"
       placeholder="Nombre del producto"
+      aria-label="Nombre del producto"
+      maxlength="255"
       [(ngModel)]="nombre"
       name="nombre"
       class="col-span-2 px-3 py-2 rounded bg-[#ECE7DC] border border-[#CFC6B3] text-[#24262B] text-sm placeholder-[#9C9686] outline-none focus:ring-1 focus:ring-[#3F6B52] transition"
@@ -11,6 +13,7 @@
     <input
       type="number"
       placeholder="Cantidad"
+      aria-label="Cantidad"
       [(ngModel)]="stock"
       name="stock"
       min="0"
@@ -19,6 +22,7 @@
     <input
       type="number"
       placeholder="Precio €"
+      aria-label="Precio en euros"
       [(ngModel)]="precio"
       name="precio"
       step="0.01"
@@ -28,6 +32,7 @@
     <select
       [(ngModel)]="categoriaId"
       name="categoriaId"
+      aria-label="Categoría"
       class="px-3 py-2 rounded bg-[#ECE7DC] border border-[#CFC6B3] text-[#6B6759] text-sm outline-none focus:ring-1 focus:ring-[#3F6B52] transition"
     >
       <option [ngValue]="null">Sin categoría</option>
@@ -60,6 +65,9 @@
     <p role="alert" class="mt-1 text-xs text-[#B5651D]">{{ errorIa() }}</p>
   }
   <p class="mt-1 text-[11px] text-[#9C9686]">La IA puede equivocarse: revisa el texto. No escribas datos personales en el nombre.</p>
+  @if (errorForm()) {
+    <p role="alert" class="mt-1 text-xs text-[#B5651D]">{{ errorForm() }}</p>
+  }
   <button
     type="submit"
     class="mt-2 w-full bg-[#3F6B52] hover:bg-[#345A44] text-white px-4 py-2 rounded transition text-sm font-semibold"
