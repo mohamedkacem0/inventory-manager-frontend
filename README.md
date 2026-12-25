@@ -20,6 +20,9 @@ https://inventory-manager-frontend-three.vercel.app
 - Mensajes de error si la IA no está disponible o se alcanza el límite diario
 - Interceptor HTTP que añade el token JWT automáticamente a cada petición
 
+## Modo demo
+El botón "Ver demo" del login abre la app sin cuenta y con datos de ejemplo. En ese modo, `demo.interceptor.ts` responde a las peticiones con los datos en memoria de `demo.store.ts`, así que no se llama a la API ni a la base de datos. Al recargar la página, los datos vuelven a su estado inicial.
+
 ## Instalación local
 
 ```bash

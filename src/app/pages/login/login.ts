@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/auth.service';
+import { DemoStore } from '../../core/demo.store';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +18,13 @@ export class Login {
   error = signal('');
   loading = signal(false);
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private demoStore: DemoStore, private router: Router) {}
+
+  onDemo() {
+    this.demoStore.reset();
+    this.authService.startDemo();
+    this.router.navigate(['/dashboard']);
+  }
 
   onSubmit() {
     this.error.set('');
