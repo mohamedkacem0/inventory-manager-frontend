@@ -2,6 +2,8 @@
 
 Interfaz para gestionar productos y categorías de inventario, conectada a una API REST propia en Spring Boot.
 
+Portfolio: https://mohamed-hadj-kacem.vercel.app
+
 ## Demo en vivo
 https://inventory-manager-frontend-three.vercel.app
 
